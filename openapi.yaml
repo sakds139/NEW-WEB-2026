@@ -1,0 +1,66 @@
+openapi: 3.1.0
+info:
+  title: Lan Dok Bua API
+  version: 1.0.0
+servers:
+  - url: /api
+paths:
+  /offerings:
+    post:
+      summary: Create lotus offering
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [lotus_count]
+              properties:
+                lotus_count: { type: integer, enum: [1, 9, 19, 99] }
+      responses:
+        "201":
+          description: Offering and PromptPay QR created
+  /offerings/{id}:
+    get:
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Offering status }
+  /prayers:
+    get:
+      responses:
+        "200": { description: Public approved prayers }
+    post:
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content: { type: string, maxLength: 180 }
+      responses:
+        "202": { description: Prayer accepted for moderation }
+  /siamsee/draw:
+    post:
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Randomly assigned fortune stick }
+  /activities:
+    get:
+      parameters:
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        "200": { description: Public merit activity timeline }
+  /events:
+    get:
+      responses:
+        "200": { description: Published tradition events }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
